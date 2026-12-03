@@ -1,36 +1,40 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Wavelength
 
-## Getting Started
+A team management platform for club swim teams, starting with practices written in the real voice and style of the coach.
 
-First, run the development server:
+**Live app:** https://web-production-203bb3.up.railway.app
+
+## The problem
+
+Swimming is a traditional sport, but coaches come from a wide range of backgrounds — different clubs growing up, different levels of competitive experience, some with college swimming backgrounds and some without. That diversity is valuable, but it also means a club's coaches often end up teaching the same drills and technique differently from group to group, with no shared standard.
+
+This was validated through real interviews with coaches at Athens Bulldog Swim Club (ABSC): five coaches, across different groups, independently and unprompted named the same issue — no consistent drill and technique progression across the club.
+
+## What's built
+
+- **AI-generated practices** — written in each coach's own voice and notation (not a generic template), personalized to every swimmer's own pace using their current times.
+- **Attendance tracking** — replacing an ad hoc paper/spreadsheet process, with a per-practice roster and a rolled-up attendance/yardage view per swimmer.
+- **The Standard** — a shared drill and technique progression, organized by stroke and by skill stage (Foundation / Development / Advanced), with cues, the purpose behind each drill, and optional reference video.
+- **The standard feeds generation** — a group's level scopes which stage of the standard applies to it, and the generator is instructed to teach matching skills using the standard's exact names and cues rather than inventing its own.
+- **The loop closes** — a generated practice links its drill mentions straight back to the exact card on the Standard page they came from.
+- **Team calendar, goal meets, and a per-group "train the generator" field** so a coach can steer generation without touching code.
+
+## Tech stack
+
+- [Next.js](https://nextjs.org) (App Router, Turbopack) + TypeScript + React
+- [Prisma ORM](https://www.prisma.io) with Postgres, hosted on [Railway](https://railway.app)
+- [Claude](https://www.anthropic.com/claude) (Anthropic API) for practice generation
+
+## Running locally
 
 ```bash
+npm install
+npx prisma generate
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Needs a `.env` with `DATABASE_URL` (Postgres) and `ANTHROPIC_API_KEY`.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Evidence and process
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
-
-## Learn More
-
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+The interview transcripts, evidence briefs, and build journal behind this project are under [`journal/mary-mustard/sprint-3/`](journal/mary-mustard/sprint-3/), including a [quote reference](journal/mary-mustard/sprint-3/quote-reference.md) pulled from the real interviews.
